@@ -7,7 +7,7 @@ use Spatie\Permission\Traits\HasRoles;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
-class SuperAdmin extends Authenticatable
+class Super_admin extends Authenticatable
 {
     use HasRoles, Notifiable, HasFactory;
 

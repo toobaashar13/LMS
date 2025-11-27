@@ -3,26 +3,81 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\School; // Import School model
+use App\Models\School; 
+use App\Models\Teacher;
+use App\Models\Student;// Import School model
 
 class SuperAdminController extends Controller
 {
     // Dashboard for super admin
     public function dashboard()
     {
+        // dd("supaer admin dashboard");
+        // $schools = School::all(); // No tenant filtering; super admin sees all schools
 
-        $totalSchools = \App\Models\School::count();
-        $totalTeachers = \App\Models\Teacher::count();
-        $totalStudents = \App\Models\Student::count();
 
-        return view('super_admin.dashboard' , compact('totalSchools', 'totalTeachers', 'totalStudents'));
+        // $totalSchools = School::count();
+        // $totalTeachers = Teacher::count();
+        // $totalStudents = Student::count();
+
+        return view('super_admin.dashboard');
+    }
+       public function adminDashboard()
+    {
+        dd("admin dashboard");
+        // $schools = School::all(); // No tenant filtering; super admin sees all schools
+
+
+        // $totalSchools = School::count();
+        // $totalTeachers = Teacher::count();
+        // $totalStudents = Student::count();
+
+        // return view('super_admin.dashboard' , compact('totalSchools', 'totalTeachers', 'totalStudents'));
+    }
+
+       public function parentDashboard()
+    {
+        dd("parent dashboard");
+        // $schools = School::all(); // No tenant filtering; super admin sees all schools
+
+
+        // $totalSchools = School::count();
+        // $totalTeachers = Teacher::count();
+        // $totalStudents = Student::count();
+
+        // return view('super_admin.dashboard' , compact('totalSchools', 'totalTeachers', 'totalStudents'));
+    }
+
+       public function studentDashboard()
+    {
+        dd("student dashboard");
+        // $schools = School::all(); // No tenant filtering; super admin sees all schools
+
+
+        // $totalSchools = School::count();
+        // $totalTeachers = Teacher::count();
+        // $totalStudents = Student::count();
+
+        // return view('super_admin.dashboard' , compact('totalSchools', 'totalTeachers', 'totalStudents'));
+    }
+
+       public function teacherDashboard()
+    {
+        dd("teacher dashboard");
+        // $schools = School::all(); // No tenant filtering; super admin sees all schools
+
+
+        // $totalSchools = School::count();
+        // $totalTeachers = Teacher::count();
+        // $totalStudents = Student::count();
+
+        // return view('super_admin.dashboard' , compact('totalSchools', 'totalTeachers', 'totalStudents'));
     }
 
     // Manage all schools
     public function manageSchools()
     {
         // Fetch all schools
-        $schools = School::all(); // No tenant filtering; super admin sees all schools
 
         // Return view with schools
         return view('super_admin.schools.index', compact('schools'));

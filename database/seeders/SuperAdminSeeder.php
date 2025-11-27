@@ -3,7 +3,7 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use App\Models\SuperAdmin;
+use App\Models\Super_admin;
 use Illuminate\Support\Facades\Hash;
 
 class SuperAdminSeeder extends Seeder

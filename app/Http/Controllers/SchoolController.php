@@ -35,14 +35,18 @@ class SchoolController extends Controller
             'established_year' => 'required|digits:4|integer',
             'website' => 'required|string|max:255',
         ]);
+         // Get tenant_id safely; fallback to 1 if not set
+    $tenantId = auth()->check() && isset(auth()->user()->tenant_id) 
+                ? auth()->user()->tenant_id 
+                : 1;
 
-        // Automatically add tenant_id and default status
-        School::create(array_merge($request->all(), [
-            'tenant_id' => auth()->user()->tenant_id,
-            'status' => 1, // Active by default
+    // Automatically add tenant_id and default status
+    School::create(array_merge($request->all(), [
+        'tenant_id' => $tenantId,
+        'status' => 1, // Active by default
         ]));
 
-        return redirect()->route('schools.index')->with('success', 'School created successfully!');
+        return redirect()->route('super_admin.schools.index')->with('success', 'School created successfully!');
     }
 
     // Show edit form
@@ -50,6 +54,12 @@ class SchoolController extends Controller
     {
         $school = School::findOrFail($id);
         return view('schools.edit', compact('school'));
+    }
+
+    public function show($id)
+    {
+    $school = School::findOrFail($id);
+    return view('schools.show', compact('school'));
     }
 
     // Update school
@@ -71,7 +81,9 @@ class SchoolController extends Controller
         $school = School::findOrFail($id);
         $school->update($request->all());
 
-        return redirect()->route('schools.index')->with('success', 'School updated successfully!');
+       return redirect()->route('super_admin.schools.index')
+                 ->with('success', 'School updated successfully!');
+
     }
 
     // Toggle status (soft delete)

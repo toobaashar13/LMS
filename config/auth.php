@@ -55,7 +55,7 @@ return [
     'providers' => [
         'super_admins' => [
             'driver' => 'eloquent',
-            'model' => App\Models\SuperAdmin::class,
+            'model' => App\Models\Super_admin::class,
         ],
 
         'school_admins' => [

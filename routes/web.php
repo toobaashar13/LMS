@@ -36,8 +36,17 @@ Route::prefix('super-admin')->middleware('auth:super_admin')->group(function () 
     Route::get('/schools/create', [SchoolController::class, 'create'])->name('super_admin.schools.create');
     Route::post('/schools/store', [SchoolController::class, 'store'])->name('super_admin.schools.store');
     Route::get('/schools/{id}/edit', [SchoolController::class, 'edit'])->name('super_admin.schools.edit');
+    Route::get('/schools/{id}/show', [SchoolController::class, 'show'])->name('super_admin.schools.show');
     Route::put('/schools/{id}/update', [SchoolController::class, 'update'])->name('super_admin.schools.update');
     Route::patch('/schools/{id}/toggle', [SchoolController::class, 'toggleStatus'])->name('super_admin.schools.toggle');
+    // Teachers CRUD
+    Route::get('/teachers', [TeacherController::class, 'index'])->name('super_admin.teachers.index');
+    Route::get('/teachers/create', [TeacherController::class, 'create'])->name('super_admin.teachers.create');
+    Route::post('/teachers/store', [TeacherController::class, 'store'])->name('super_admin.teachers.store');
+    Route::get('/teachers/{id}/edit', [TeacherController::class, 'edit'])->name('super_admin.teachers.edit');
+    Route::get('/teachers/{id}/show', [TeacherController::class, 'show'])->name('super_admin.teachers.show');
+    Route::put('/teachers/{id}/update', [TeacherController::class, 'update'])->name('super_admin.teachers.update');
+    Route::patch('/teachers/{id}/toggle', [TeacherController::class, 'toggleStatus'])->name('super_admin.teachers.toggle');
 });
 
 // -------------------- School Admin Routes --------------------
